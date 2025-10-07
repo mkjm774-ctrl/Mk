@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مُنشئ الباركود</title>
+  <style>
+    body { font-family: Tahoma, Arial; background: #f8fafc; display: flex; flex-direction: column; align-items: center; padding: 40px;}
+    .barcode-generator { background: #fff; border-radius: 14px; box-shadow: 0 0 15px #eee; padding: 28px; width: 375px;}
+    label { display: block; margin-bottom: 8px; margin-top: 14px; font-size: 17px;}
+    input[type="text"] { width: 100%; padding: 12px; border-radius: 7px; border: 1px solid #cbd5e1;}
+    button {margin-top: 16px; width: 100%; padding: 14px; background: #3073f1; color: #fff; border: none; border-radius: 8px; font-size: 17px; cursor: pointer;}
+    .barcode-preview { text-align: center; margin-top: 28px;}
+  </style>
+</head>
+<body>
+  <div class="barcode-generator">
+    <h2>مُنشئ الباركود</h2>
+    <label>ادخل البيانات:</label>
+    <input type="text" id="barcodeValue" value="123456789012" placeholder="أدخل نص أو رقم">
+    <button onclick="generateBarcode()">إنشاء الباركود</button>
+    <div class="barcode-preview">
+      <svg id="barcode"></svg>
+    </div>
+  </div>
+  <!-- تحميل JsBarcode من CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode/dist/JsBarcode.all.min.js"></script>
+  <script>
+    function generateBarcode() {
+      const value = document.getElementById("barcodeValue").value;
+      JsBarcode("#barcode", value, {
+        format: "CODE128",
+        displayValue: true,
+        fontSize: 20,
+        height: 90,
+        background: "#fff",
+      });
+    }
+    // توليد باركود افتراضي عند بدء الصفحة
+    window.onload = generateBarcode;
+  </script>
+</body>
+</html>
